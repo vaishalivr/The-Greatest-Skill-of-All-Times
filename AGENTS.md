@@ -237,3 +237,14 @@ A task is complete when:
 - Relevant documentation is updated.
 - The compliance review is completed.
 - Remaining limitations are clearly disclosed.
+
+## Requirement verification
+
+After completing every task:
+
+- List each requirement from the user's prompt.
+- Check the implementation against each requirement.
+- Check compliance with AGENTS.md and DESIGN.md.
+- Provide evidence for each verification.
+- Report each requirement as Pass, Fail or Unable to verify.
+- Explicitly disclose any deviations or assumptions.
