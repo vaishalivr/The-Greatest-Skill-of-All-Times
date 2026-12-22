@@ -56,16 +56,19 @@ The project uses a code-based, agent-readable design system.
 
 ### Design Foundations
 
-- src/design-system/foundations/tokens.css
+- src/design-systems/tokens.css
   Reusable visual design values.
-
-- src/design-system/foundations/base.css
-  Global styling and visual defaults.
 
 ### Components
 
-- src/design-system/components/
+- src/design-systems/components/
   Reusable interface components.
+
+`ScratchReveal.svelte` displays its children beneath a canvas foreground and
+reveals content where the user drags or swipes. It accepts `brushSize` (CSS
+pixels) and `foregroundColor` (a CSS color value). If no children are supplied,
+it displays placeholder text. The “Reveal all content” button provides a
+keyboard-accessible way to uncover the full content.
 
 ## Project Status
 
