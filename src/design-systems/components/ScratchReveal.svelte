@@ -11,7 +11,6 @@
   let canvas
   let colorProbe
   let initialized = $state(false)
-  let revealedAll = $state(false)
   let dimensions = { width: 0, height: 0, pixelRatio: 0 }
   let strokes = []
   let activeStroke = null
@@ -80,11 +79,6 @@
     context.fillStyle = getComputedStyle(colorProbe).backgroundColor
     context.fillRect(0, 0, width, height)
 
-    if (revealedAll) {
-      context.clearRect(0, 0, width, height)
-      return
-    }
-
     for (const stroke of strokes) {
       drawStroke(context, stroke, width, height)
     }
@@ -100,7 +94,7 @@
 
   function eraseSegment(previousPoint, point) {
     const context = getCanvasContext()
-    if (!context || revealedAll) return
+    if (!context) return
 
     const { width, height } = dimensions
     context.beginPath()
@@ -116,9 +110,8 @@
   }
 
   function startScratch(event) {
-    if (revealedAll || (event.pointerType === 'mouse' && event.button !== 0)) return
+    if (event.pointerType === 'mouse' && event.button !== 0) return
 
-    event.preventDefault()
     canvas.setPointerCapture(event.pointerId)
     activeStroke = [pointFromEvent(event)]
     strokes.push(activeStroke)
@@ -136,13 +129,6 @@
 
   function endScratch() {
     activeStroke = null
-  }
-
-  function revealAll() {
-    revealedAll = true
-    strokes = []
-    activeStroke = null
-    redrawCanvas()
   }
 
   $effect(() => {
@@ -193,10 +179,6 @@
   ></canvas>
 
   <span class="color-probe" bind:this={colorProbe} aria-hidden="true"></span>
-
-  <button class="reveal-button" type="button" onclick={revealAll} disabled={revealedAll}>
-    {revealedAll ? 'Content revealed' : 'Reveal all content'}
-  </button>
 </section>
 
 <style>
@@ -204,8 +186,10 @@
     position: relative;
     box-sizing: border-box;
     width: 100%;
+    height: 100%;
     min-height: 100vh;
     min-height: 100svh;
+    min-height: 100dvh;
     overflow: hidden;
     background: var(--color-surface-reading);
   }
@@ -215,6 +199,7 @@
     display: grid;
     min-height: 100vh;
     min-height: 100svh;
+    min-height: 100dvh;
     place-content: center;
     width: 100%;
     padding: var(--page-gutter);
@@ -237,7 +222,7 @@
     display: block;
     width: 100%;
     height: 100%;
-    touch-action: none;
+    touch-action: pan-y;
     cursor: crosshair;
   }
 
@@ -250,28 +235,4 @@
     background-color: var(--scratch-foreground-color);
   }
 
-  .reveal-button {
-    position: absolute;
-    z-index: 2;
-    top: var(--page-gutter);
-    right: var(--page-gutter);
-    padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--color-background-inverse);
-    border-radius: 0;
-    background: var(--color-surface-reading);
-    color: var(--color-text-primary);
-    font-family: var(--font-family-body);
-    font-size: var(--font-size-caption);
-    line-height: var(--line-height-body);
-    cursor: pointer;
-  }
-
-  .reveal-button:focus-visible {
-    outline: 2px solid var(--color-text-primary);
-    outline-offset: 3px;
-  }
-
-  .reveal-button:disabled {
-    cursor: default;
-  }
 </style>
