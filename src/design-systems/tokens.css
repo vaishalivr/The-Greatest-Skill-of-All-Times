@@ -24,6 +24,7 @@
   --color-text-inverse: var(--white);
 
   --color-background: var(--white);
+  --color-background-inverse: var(--black);
   --color-surface-reading: var(--white);
 
 
