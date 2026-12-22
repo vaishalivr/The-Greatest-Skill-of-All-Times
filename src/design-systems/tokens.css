@@ -1,0 +1,82 @@
+/*
+ * Design system tokens.
+ */
+/* ========================================
+   DESIGN TOKENS
+   ======================================== */
+
+:root {
+
+  /* 01. PRIMITIVE COLORS */
+
+  --white: #FFFFFF;
+  --black: #000000;
+
+  --gray-100: #F5F5F5;
+  --gray-500: #737373;
+  --gray-900: #171717;
+
+
+  /* 02. SEMANTIC COLORS */
+
+  --color-text-primary: var(--gray-900);
+  --color-text-secondary: var(--gray-500);
+  --color-text-inverse: var(--white);
+
+  --color-background: var(--white);
+  --color-surface-reading: var(--white);
+
+
+  /* 03. FONT FAMILIES */
+
+  --font-family-body: system-ui, sans-serif;
+  --font-family-heading: system-ui, sans-serif;
+
+
+  /* 04. FONT SIZES */
+
+  --font-size-caption: 0.875rem;
+  --font-size-body: 1rem;
+  --font-size-subheading: 1.5rem;
+  --font-size-heading: 2rem;
+  --font-size-display: 4rem;
+
+
+  /* 05. FONT WEIGHTS */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+
+  /* 06. LINE HEIGHT */
+
+  --line-height-heading: 1.2;
+  --line-height-body: 1.6;
+
+
+  /* 07. SPACING SCALE */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+
+  /* 08. SEMANTIC SPACING */
+
+  --space-paragraph: var(--space-4);
+  --space-text-padding: var(--space-5);
+  --space-section: var(--space-8);
+
+
+  /* 09. LAYOUT */
+
+  --reading-width: 60ch;
+  --page-gutter: clamp(1rem, 5vw, 5rem);
+
+}

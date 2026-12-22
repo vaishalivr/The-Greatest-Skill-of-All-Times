@@ -1,0 +1,239 @@
+# Agent Instructions
+
+## 1. Project Context
+
+This is an experimental single-page application
+exploring interactive storytelling through
+scrolling, text and color removal.
+
+The project also serves as the foundation for
+a reusable, agent-readable design system.
+
+The architecture should support future expansion
+into a personal website and other interactive
+experiences.
+
+## 2. Required Context
+
+Before implementing any task:
+
+- Read README.md for project context.
+- Read DESIGN.md for design principles.
+- Inspect package.json for dependencies and scripts.
+- Inspect tokens.css before styling components.
+- Inspect relevant existing components.
+- Identify opportunities for reuse.
+- Report missing or conflicting requirements.
+
+## 3. Technical Conventions
+
+- Use Svelte 5.
+- Use Vite.
+- Use JavaScript.
+- Use native CSS and CSS custom properties.
+- Use HTML Canvas for color removal.
+- Prefer native browser capabilities.
+- Follow existing coding conventions.
+- Avoid unnecessary dependencies.
+- Ask before introducing production dependencies.
+
+## 4. Project Architecture
+
+Follow the established project structure.
+
+### Design Foundations
+
+src/design-system/foundations/
+
+Contains:
+
+- tokens.css
+- base.css
+
+### Reusable Components
+
+src/design-system/components/
+
+Contains reusable Svelte components.
+
+### Application Features
+
+src/features/
+
+Contains application-specific interactions
+and experimental functionality.
+
+### Content
+
+src/data/
+
+Contains narrative content and screen data.
+
+### Configuration
+
+src/interaction.config.js
+
+Contains adjustable interaction parameters.
+
+## 5. Code Organization
+
+- Keep components small and focused.
+- Separate content from presentation.
+- Separate configuration from implementation.
+- Separate interaction logic from visual content.
+- Keep state local unless sharing is necessary.
+- Avoid duplicated logic.
+- Avoid unrelated changes.
+- Preserve existing user modifications.
+
+## 6. Design System Compliance
+
+- Follow the principles defined in DESIGN.md.
+- Reuse existing components whenever appropriate.
+- Inspect existing tokens before creating new ones.
+- Prefer semantic tokens over primitive tokens.
+- Avoid hardcoded shared visual properties.
+- Avoid creating duplicate design tokens.
+- Explain the purpose of new design tokens.
+- Document accepted reusable design decisions.
+- Preserve visual consistency and readability.
+
+## 7. Experimental Features
+
+The following parameters should remain configurable:
+
+- Scroll direction
+- Scroll behavior
+- Interaction radius
+- Color removal intensity
+- Edge softness
+- Animation duration
+- Screen composition
+- Text positioning
+
+Store interaction settings in
+src/interaction.config.js.
+
+Store screen-specific content and composition
+in src/data/screens.js.
+
+Avoid hardcoding experimental parameters
+inside components.
+
+Changing supported experimental settings should
+not require rewriting component logic.
+
+## 8. Responsive Development
+
+- Support mobile, tablet and desktop layouts.
+- Preserve the intended responsive behavior.
+- Keep navigation direction configurable.
+- Preserve native scrolling wherever possible.
+- Avoid unintended horizontal overflow.
+- Verify behavior after viewport resizing.
+- Preserve readability at increased zoom levels.
+
+## 9. Interaction Rules
+
+- Keep scrolling independent of color removal.
+- Distinguish deliberate taps from swipe gestures.
+- Support mouse and touch interactions.
+- Preserve text selection.
+- Preserve interaction states during navigation.
+- Keep color removal localized.
+- Respect reduced-motion preferences.
+- Clean up event listeners and animation callbacks
+  when components are destroyed.
+
+## 10. Implementation Workflow
+
+1. Understand the requested task.
+2. Inspect relevant files and documentation.
+3. Identify reusable components and tokens.
+4. Determine the smallest complete change.
+5. Implement the requested functionality.
+6. Review the changes against DESIGN.md.
+7. Run relevant verification checks.
+8. Fix identified issues.
+9. Provide a completion report.
+
+Implement one coherent change at a time.
+
+## 11. Testing and Verification
+
+After implementation:
+
+- Run applicable scripts from package.json.
+- Run npm run build.
+- Run available lint and test scripts.
+- Inspect the browser console for errors.
+- Verify relevant responsive layouts.
+- Verify relevant mouse and touch interactions.
+- Check keyboard accessibility.
+- Check for unintended visual regressions.
+- Review the final code changes.
+
+If a check cannot be performed, report the reason.
+
+Do not claim that an unperformed check has passed.
+
+## 12. Mandatory Compliance Review
+
+After completing every implementation task:
+
+- Review the changes against all applicable
+  instructions in AGENTS.md and DESIGN.md.
+- Identify deviations from the design system.
+- Provide evidence for each compliance claim.
+- Fix identified violations where possible.
+- Repeat the affected checks after corrections.
+- Report unresolved violations.
+
+Use the following status categories:
+
+- PASS
+- FAIL
+- UNVERIFIED
+- NOT APPLICABLE
+
+Present the compliance report in a table with
+the following columns:
+
+| Requirement | Status | Evidence |
+| ----------- | ------ | -------- |
+
+Evidence may include:
+
+- File names
+- Line numbers
+- Test results
+- Build results
+- Browser observations
+- Screenshots
+
+## 13. Completion Report
+
+At the end of every implementation task,
+provide a concise summary of:
+
+- Changes made.
+- Files created or modified.
+- Existing components and tokens reused.
+- New components or tokens introduced.
+- Verification performed.
+- Compliance review.
+- Assumptions made.
+- Remaining limitations.
+
+## 14. Definition of Done
+
+A task is complete when:
+
+- The requested functionality works.
+- Existing functionality is preserved.
+- Applicable design guidelines are followed.
+- Relevant verification checks pass.
+- The production build succeeds.
+- Relevant documentation is updated.
+- The compliance review is completed.
+- Remaining limitations are clearly disclosed.
