@@ -4,15 +4,13 @@
 
 An experimental single-page application exploring interactive storytelling.
 
-### Mobile
+### Navigation
 
-- Vertical navigation.
-- Touch-based color interaction.
-
-### Desktop
-
-- Horizontal navigation.
-- Mouse-based color interaction.
+- Four full-viewport screens use natural vertical scrolling on mobile and desktop.
+- Scratch interactions remain local to each reveal surface and do not block vertical
+  navigation.
+- Mouse and touch input can reveal color. Underlying narrative text remains available
+  semantically without performing the visual interaction.
 
 ## Technology Stack
 
@@ -67,8 +65,7 @@ The project uses a code-based, agent-readable design system.
 `ScratchReveal.svelte` displays its children beneath a canvas foreground and
 reveals content where the user drags or swipes. It accepts `brushSize` (CSS
 pixels) and `foregroundColor` (a CSS color value). If no children are supplied,
-it displays placeholder text. The “Reveal all content” button provides a
-keyboard-accessible way to uncover the full content.
+it displays placeholder text.
 
 ## Project Status
 
