@@ -1,9 +1,9 @@
 <script>
   import { onMount } from 'svelte'
   import FirstScreen from './firstScreen.svelte'
-  import ScratchReveal from './design-systems/components/ScratchReveal.svelte'
-  import TextBlock from './design-systems/components/textBlock.svelte'
-  import TextBox from './design-systems/components/TextBox.svelte'
+  import SecondScreen from './secondScreen.svelte'
+  import ThirdScreen from './thirdScreen.svelte'
+  import FourthScreen from './fourthScreen.svelte'
   import { screens } from './data/screens.js'
   import { interactionConfig } from './interaction.config.js'
 
@@ -110,17 +110,15 @@
   </section>
 
   <section class="screen" aria-label="Screen 2">
-    <TextBox text="The day began beneath a quiet blue sky, and the world seemed to be waiting." />
+    <SecondScreen text={screens[1].text} />
   </section>
 
   <section class="screen" aria-label="Screen 3">
-    <TextBox text="By evening, the same streets held a different story, shaped by every step." />
+    <ThirdScreen text={screens[2].text} />
   </section>
 
   <section class="screen" aria-label="Screen 4">
-    <ScratchReveal>
-      <TextBlock text="What remains is not the path we took, but the colors we carried with us." />
-    </ScratchReveal>
+    <FourthScreen text={screens[3].text} />
   </section>
 </main>
 
