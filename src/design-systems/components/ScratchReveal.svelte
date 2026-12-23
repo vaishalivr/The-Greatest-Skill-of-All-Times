@@ -2,6 +2,8 @@
   import { onMount } from 'svelte'
   import DragCursor from './DragCursor.svelte'
 
+  const MAX_REMAINING_PIXEL_RATIO = 0.01
+
   let {
     brushSize = 144,
     foregroundColor = 'var(--color-background-inverse)',
@@ -18,14 +20,37 @@
   let cursorX = $state(0)
   let cursorY = $state(0)
   let cursorVisible = $state(false)
-  let dimensions = { width: 0, height: 0, pixelRatio: 0 }
+  let dimensions = $state({ width: 0, height: 0, pixelRatio: 0 })
   let strokes = []
+  let maskStrokes = $state([])
   let activeStroke = null
-  let scratchComplete = false
+  let scratchComplete = $state(false)
 
   function getBrushSize() {
     const size = Number(brushSize)
     return Number.isFinite(size) && size > 0 ? size : 144
+  }
+
+  function updateMaskStrokes() {
+    const { width, height } = dimensions
+    const strokeWidth = getBrushSize()
+
+    maskStrokes = strokes.map((points) => {
+      const path = points
+        .map((point, index) => {
+          const command = index === 0 ? 'M' : 'L'
+          return `${command} ${point.x * width} ${point.y * height}`
+        })
+        .join(' ')
+
+      return {
+        path,
+        x: points[0].x * width,
+        y: points[0].y * height,
+        isPoint: points.length === 1,
+        strokeWidth,
+      }
+    })
   }
 
   function getCanvasContext() {
@@ -76,6 +101,7 @@
       canvas.height = bitmapHeight
       dimensions = { width, height, pixelRatio }
     }
+    updateMaskStrokes()
 
     const context = getCanvasContext()
     if (!context) return
@@ -140,6 +166,7 @@
     activeStroke = [pointFromEvent(event)]
     strokes.push(activeStroke)
     drawStroke(getCanvasContext(), activeStroke, dimensions.width, dimensions.height)
+    updateMaskStrokes()
   }
 
   function continueScratch(event) {
@@ -150,6 +177,7 @@
     const previousPoint = activeStroke[activeStroke.length - 1]
     activeStroke.push(point)
     eraseSegment(previousPoint, point)
+    updateMaskStrokes()
   }
 
   function isScratchComplete() {
@@ -157,8 +185,13 @@
     if (!context || canvas.width === 0 || canvas.height === 0) return false
 
     const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
+    const maxRemainingAlpha =
+      Math.ceil(canvas.width * canvas.height * 255 * MAX_REMAINING_PIXEL_RATIO)
+    let remainingAlpha = 0
+
     for (let index = 3; index < data.length; index += 4) {
-      if (data[index] !== 0) return false
+      remainingAlpha += data[index]
+      if (remainingAlpha > maxRemainingAlpha) return false
     }
 
     return true
@@ -232,7 +265,13 @@
 
   {#if overlay}
     <div class="overlay">
-      {@render overlay()}
+      {@render overlay({
+        width: dimensions.width,
+        height: dimensions.height,
+        brushSize: getBrushSize(),
+        strokes: maskStrokes,
+        scratchComplete,
+      })}
     </div>
   {/if}
 
@@ -288,7 +327,6 @@
     position: absolute;
     z-index: 2;
     inset: 0;
-    mix-blend-mode: difference;
     pointer-events: none;
   }
 
