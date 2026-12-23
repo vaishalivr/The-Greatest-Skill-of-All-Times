@@ -65,7 +65,15 @@ src/interaction.config.js
 
 Contains adjustable interaction parameters.
 
-## 5. Code Organization
+## 5. Component Architecture
+
+- Every page or screen must have its own dedicated wrapper component.
+- Page wrappers are responsible for layout, composition and page-specific behavior.
+- Reusable components must be placed inside their respective page wrappers.
+- App.svelte should compose page wrappers only.
+- Do not create additional wrapper components unless justified.
+
+## 6. Code Organization
 
 - Keep components small and focused.
 - Separate content from presentation.
@@ -76,7 +84,7 @@ Contains adjustable interaction parameters.
 - Avoid unrelated changes.
 - Preserve existing user modifications.
 
-## 6. Design System Compliance
+## 7. Design System Compliance
 
 - Follow the principles defined in DESIGN.md.
 - Reuse existing components whenever appropriate.
@@ -89,7 +97,7 @@ Contains adjustable interaction parameters.
 - Preserve visual consistency and readability.
 - Never hardcode color values anywhere outside tokens.css. Before adding a new value to token.css ask for permission.
 
-## 7. Experimental Features
+## 8. Experimental Features
 
 The following parameters should remain configurable:
 
@@ -114,7 +122,7 @@ inside components.
 Changing supported experimental settings should
 not require rewriting component logic.
 
-## 8. Responsive Development
+## 9. Responsive Development
 
 - Support mobile, tablet and desktop layouts.
 - Preserve the intended responsive behavior.
@@ -124,7 +132,7 @@ not require rewriting component logic.
 - Verify behavior after viewport resizing.
 - Preserve readability at increased zoom levels.
 
-## 9. Interaction Rules
+## 10. Interaction Rules
 
 - Keep scrolling independent of color removal.
 - Distinguish deliberate taps from swipe gestures.
@@ -136,7 +144,7 @@ not require rewriting component logic.
 - Clean up event listeners and animation callbacks
   when components are destroyed.
 
-## 10. Implementation Workflow
+## 11. Implementation Workflow
 
 1. Understand the requested task.
 2. Inspect relevant files and documentation.
@@ -150,7 +158,7 @@ not require rewriting component logic.
 
 Implement one coherent change at a time.
 
-## 11. Testing and Verification
+## 12. Testing and Verification
 
 After implementation:
 
@@ -168,7 +176,7 @@ If a check cannot be performed, report the reason.
 
 Do not claim that an unperformed check has passed.
 
-## 12. Mandatory Compliance Review
+## 13. Mandatory Compliance Review
 
 After completing every implementation task:
 
@@ -202,7 +210,7 @@ Evidence may include:
 - Browser observations
 - Screenshots
 
-## 13. Completion Report
+## 14. Completion Report
 
 At the end of every implementation task, provide a concise summary of:
 
@@ -215,7 +223,7 @@ At the end of every implementation task, provide a concise summary of:
 - Assumptions made.
 - Remaining limitations.
 
-## 14. Definition of Done
+## 15. Definition of Done
 
 A task is complete when:
 
@@ -228,7 +236,7 @@ A task is complete when:
 - The compliance review is completed.
 - Remaining limitations are clearly disclosed.
 
-## Requirement verification
+## 16. Requirement Verification
 
 After completing every task:
 
