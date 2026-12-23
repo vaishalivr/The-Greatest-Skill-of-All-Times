@@ -31,6 +31,7 @@
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-body);
     overflow-wrap: anywhere;
+    white-space: pre-line;
   }
 
   .title-block {

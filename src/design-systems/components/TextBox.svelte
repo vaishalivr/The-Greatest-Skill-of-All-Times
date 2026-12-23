@@ -1,11 +1,17 @@
 <script>
   import TextBlock from './textBlock.svelte'
 
-  let { text = '' } = $props()
+  let { text = '', children } = $props()
 </script>
 
 <div class="text-box">
-  <TextBlock {text} />
+  {#if children}
+    <TextBlock>
+      {@render children()}
+    </TextBlock>
+  {:else}
+    <TextBlock {text} />
+  {/if}
 </div>
 
 <style>
