@@ -2,16 +2,9 @@
 
 ## 1. Project Context
 
-This is an experimental single-page application
-exploring interactive storytelling through
-scrolling, text and color removal.
+This is an experimental single-page application exploring interactive storytelling.
 
-The project also serves as the foundation for
-a reusable, agent-readable design system.
-
-The architecture should support future expansion
-into a personal website and other interactive
-experiences.
+The project also serves as the foundation for a reusable, agent-readable design system.
 
 ## 2. Required Context
 
@@ -21,8 +14,7 @@ Before implementing any task:
 - Read DESIGN.md for design principles.
 - Inspect package.json for dependencies and scripts.
 - Inspect tokens.css before styling components.
-- Inspect relevant existing components.
-- Identify opportunities for reuse.
+- Inspect relevant existing components and identify opportunities for reuse. Before creating a new component, check for any existing component that can be extended to reuse. Ask a question if you see that an exisiting component can be extended. Else create a new one.
 - Report missing or conflicting requirements.
 
 ## 3. Technical Conventions
@@ -33,9 +25,7 @@ Before implementing any task:
 - Use native CSS and CSS custom properties.
 - Use HTML Canvas for color removal.
 - Prefer native browser capabilities.
-- Follow existing coding conventions.
-- Avoid unnecessary dependencies.
-- Ask before introducing production dependencies.
+- Minimize external dependencies. Inspect existing dependencies and utilities before proposing new ones. Avoid installing dependencies for trivial functionality. Avoid dependencies that duplicate existing capabilities. Do not install dependencies for hypothetical future use.
 
 ## 4. Project Architecture
 
@@ -97,6 +87,7 @@ Contains adjustable interaction parameters.
 - Explain the purpose of new design tokens.
 - Document accepted reusable design decisions.
 - Preserve visual consistency and readability.
+- Never hardcode color values anywhere outside tokens.css. Before adding a new value to token.css ask for permission.
 
 ## 7. Experimental Features
 
@@ -213,8 +204,7 @@ Evidence may include:
 
 ## 13. Completion Report
 
-At the end of every implementation task,
-provide a concise summary of:
+At the end of every implementation task, provide a concise summary of:
 
 - Changes made.
 - Files created or modified.
