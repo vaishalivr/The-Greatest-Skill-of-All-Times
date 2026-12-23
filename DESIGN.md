@@ -55,7 +55,7 @@ while allowing creative experimentation.
 
 Design tokens are maintained in:
 
-src/design-system/foundations/tokens.css
+src/design-systems/tokens.css
 
 ### Primitive Tokens
 
@@ -139,8 +139,10 @@ responsive and visually coherent.
 
 - Preserve intuitive navigation.
 - Support forward and backward movement.
+- Use full-screen scroll snapping so each section settles fully in the viewport.
 - Maintain consistent narrative order.
-- Keep scrolling independent of color removal.
+- Keep scrolling independent of color removal, except on the opening screen:
+  scrolling to the next screen remains locked until its scratch layer is fully cleared.
 - Avoid trapping the user within an interaction.
 
 ## 9. Responsive Behavior

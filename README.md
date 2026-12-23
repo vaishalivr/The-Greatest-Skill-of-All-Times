@@ -6,9 +6,11 @@ An experimental single-page application exploring interactive storytelling.
 
 ### Navigation
 
-- Four full-viewport screens use natural vertical scrolling on mobile and desktop.
-- Scratch interactions remain local to each reveal surface and do not block vertical
-  navigation.
+- Four full-viewport screens use vertical scroll snapping on mobile and desktop.
+- The opening screen unlocks scrolling to the next screen only after its scratch
+  layer is fully cleared.
+- After that gate is released, scratch interactions remain local to each reveal
+  surface and do not block vertical navigation.
 - Mouse and touch input can reveal color. Underlying narrative text remains available
   semantically without performing the visual interaction.
 

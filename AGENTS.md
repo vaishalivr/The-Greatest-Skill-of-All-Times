@@ -33,7 +33,7 @@ Follow the established project structure.
 
 ### Design Foundations
 
-src/design-system/foundations/
+src/design-systems/
 
 Contains:
 

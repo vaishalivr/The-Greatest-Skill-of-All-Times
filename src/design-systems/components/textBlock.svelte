@@ -1,14 +1,18 @@
 <script>
-  let { text = '', children } = $props()
+  let { text = '', as = 'p', variant = 'body', titleBottom = '10vh', children } = $props()
 </script>
 
-<p class="text-block">
+<svelte:element
+  this={as}
+  class={{ 'text-block': true, 'title-block': variant === 'title' }}
+  style:bottom={variant === 'title' ? titleBottom : undefined}
+>
   {#if children}
     {@render children()}
   {:else}
     {text}
   {/if}
-</p>
+</svelte:element>
 
 <style>
   .text-block {
@@ -23,5 +27,20 @@
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-body);
     overflow-wrap: anywhere;
+  }
+
+  .title-block {
+    position: absolute;
+    inset-inline: 0;
+    max-width: none;
+    font-family: var(--font-family-heading);
+    font-size: clamp(var(--font-size-subheading), 8vw, var(--font-size-display));
+    line-height: var(--line-height-heading);
+    text-align: center;
+    color: var(--color-text-inverse);
+  }
+
+  .title-block :global(.title-cursive) {
+    font-family: cursive;
   }
 </style>
