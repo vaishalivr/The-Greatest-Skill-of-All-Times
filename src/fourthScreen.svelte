@@ -6,5 +6,5 @@
 </script>
 
 <ScratchReveal>
-  <TextBlock {text} />
+  <TextBlock variant="screen" {text} />
 </ScratchReveal>
