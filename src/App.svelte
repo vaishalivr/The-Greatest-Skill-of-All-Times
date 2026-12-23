@@ -103,6 +103,7 @@
   <section class="screen" aria-label="Screen 1">
     <FirstScreen
       title={screens[0].title}
+      text={screens[0].text}
       titleBottom={interactionConfig.titleBottom}
       scrollLocked={!firstScreenComplete}
       onComplete={() => (firstScreenComplete = true)}

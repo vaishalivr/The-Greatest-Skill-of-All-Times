@@ -142,7 +142,8 @@ responsive and visually coherent.
 - Use full-screen scroll snapping so each section settles fully in the viewport.
 - Maintain consistent narrative order.
 - Keep scrolling independent of color removal, except on the opening screen:
-  scrolling to the next screen remains locked until its scratch layer is fully cleared.
+  scrolling to the next screen remains locked until its scratch layer is visually
+  cleared, allowing a tiny tolerance for residual pixels.
 - Avoid trapping the user within an interaction.
 
 ## 9. Responsive Behavior
