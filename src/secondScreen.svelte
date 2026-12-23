@@ -1,7 +1,9 @@
 <script>
   import TextBox from './design-systems/components/TextBox.svelte'
 
-  let { text } = $props()
+  let { text, ending } = $props()
 </script>
 
-<TextBox {text} />
+<TextBox>
+  {text}<br /><br /><em>{ending}</em>
+</TextBox>

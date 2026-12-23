@@ -111,11 +111,11 @@
   </section>
 
   <section class="screen" aria-label="Screen 2">
-    <SecondScreen text={screens[1].text} />
+    <SecondScreen text={screens[1].text} ending={screens[1].ending} />
   </section>
 
   <section class="screen" aria-label="Screen 3">
-    <ThirdScreen text={screens[2].text} />
+    <ThirdScreen text={screens[2].text} author={screens[2].author} />
   </section>
 
   <section class="screen" aria-label="Screen 4">
