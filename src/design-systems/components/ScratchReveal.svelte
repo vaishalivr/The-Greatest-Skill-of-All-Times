@@ -1,8 +1,9 @@
 <script>
   import { onMount } from 'svelte'
+  import DragCursor from './DragCursor.svelte'
 
   let {
-    brushSize = 48,
+    brushSize = 144,
     foregroundColor = 'var(--color-background-inverse)',
     children,
   } = $props()
@@ -11,13 +12,16 @@
   let canvas
   let colorProbe
   let initialized = $state(false)
+  let cursorX = $state(0)
+  let cursorY = $state(0)
+  let cursorVisible = $state(false)
   let dimensions = { width: 0, height: 0, pixelRatio: 0 }
   let strokes = []
   let activeStroke = null
 
   function getBrushSize() {
     const size = Number(brushSize)
-    return Number.isFinite(size) && size > 0 ? size : 48
+    return Number.isFinite(size) && size > 0 ? size : 144
   }
 
   function getCanvasContext() {
@@ -32,8 +36,6 @@
     context.lineWidth = getBrushSize()
     context.lineCap = 'round'
     context.lineJoin = 'round'
-    context.strokeStyle = '#000'
-    context.fillStyle = '#000'
 
     if (points.length === 1) {
       context.arc(points[0].x * width, points[0].y * height, getBrushSize() / 2, 0, Math.PI * 2)
@@ -92,6 +94,19 @@
     }
   }
 
+  function updateCursor(event) {
+    if (event.pointerType !== 'mouse') return
+
+    const bounds = container.getBoundingClientRect()
+    cursorX = event.clientX - bounds.left
+    cursorY = event.clientY - bounds.top
+    cursorVisible =
+      event.clientX >= bounds.left &&
+      event.clientX <= bounds.right &&
+      event.clientY >= bounds.top &&
+      event.clientY <= bounds.bottom
+  }
+
   function eraseSegment(previousPoint, point) {
     const context = getCanvasContext()
     if (!context) return
@@ -102,7 +117,6 @@
     context.lineWidth = getBrushSize()
     context.lineCap = 'round'
     context.lineJoin = 'round'
-    context.strokeStyle = '#000'
     context.moveTo(previousPoint.x * width, previousPoint.y * height)
     context.lineTo(point.x * width, point.y * height)
     context.stroke()
@@ -110,6 +124,7 @@
   }
 
   function startScratch(event) {
+    updateCursor(event)
     if (event.pointerType === 'mouse' && event.button !== 0) return
 
     canvas.setPointerCapture(event.pointerId)
@@ -119,6 +134,7 @@
   }
 
   function continueScratch(event) {
+    updateCursor(event)
     if (!activeStroke) return
 
     const point = pointFromEvent(event)
@@ -127,8 +143,15 @@
     eraseSegment(previousPoint, point)
   }
 
-  function endScratch() {
+  function endScratch(event) {
+    updateCursor(event)
     activeStroke = null
+  }
+
+  function leaveCanvas(event) {
+    if (event.pointerType === 'mouse' && !activeStroke) {
+      cursorVisible = false
+    }
   }
 
   $effect(() => {
@@ -175,10 +198,13 @@
     onpointermove={continueScratch}
     onpointerup={endScratch}
     onpointercancel={endScratch}
-    style:background-color={initialized ? 'transparent' : 'var(--scratch-foreground-color)'}
+    onpointerenter={updateCursor}
+    onpointerleave={leaveCanvas}
+    style:background-color={initialized ? 'initial' : 'var(--scratch-foreground-color)'}
   ></canvas>
 
   <span class="color-probe" bind:this={colorProbe} aria-hidden="true"></span>
+  <DragCursor x={cursorX} y={cursorY} size={getBrushSize()} visible={cursorVisible} />
 </section>
 
 <style>
@@ -224,6 +250,12 @@
     height: 100%;
     touch-action: pan-y;
     cursor: crosshair;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
+    .foreground {
+      cursor: none;
+    }
   }
 
   .color-probe {
