@@ -6,6 +6,9 @@
     brushSize = 144,
     foregroundColor = 'var(--color-background-inverse)',
     children,
+    overlay,
+    scrollLocked = false,
+    onComplete,
   } = $props()
 
   let container
@@ -18,6 +21,7 @@
   let dimensions = { width: 0, height: 0, pixelRatio: 0 }
   let strokes = []
   let activeStroke = null
+  let scratchComplete = false
 
   function getBrushSize() {
     const size = Number(brushSize)
@@ -25,7 +29,7 @@
   }
 
   function getCanvasContext() {
-    return canvas?.getContext('2d')
+    return canvas?.getContext('2d', { willReadFrequently: true })
   }
 
   function drawStroke(context, points, width, height) {
@@ -78,6 +82,11 @@
 
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
     context.globalCompositeOperation = 'source-over'
+    if (scratchComplete) {
+      context.clearRect(0, 0, width, height)
+      return
+    }
+
     context.fillStyle = getComputedStyle(colorProbe).backgroundColor
     context.fillRect(0, 0, width, height)
 
@@ -143,9 +152,26 @@
     eraseSegment(previousPoint, point)
   }
 
+  function isScratchComplete() {
+    const context = getCanvasContext()
+    if (!context || canvas.width === 0 || canvas.height === 0) return false
+
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height)
+    for (let index = 3; index < data.length; index += 4) {
+      if (data[index] !== 0) return false
+    }
+
+    return true
+  }
+
   function endScratch(event) {
     updateCursor(event)
     activeStroke = null
+
+    if (onComplete && !scratchComplete && isScratchComplete()) {
+      scratchComplete = true
+      onComplete()
+    }
   }
 
   function leaveCanvas(event) {
@@ -200,8 +226,15 @@
     onpointercancel={endScratch}
     onpointerenter={updateCursor}
     onpointerleave={leaveCanvas}
+    style:touch-action={scrollLocked ? 'none' : 'pan-y'}
     style:background-color={initialized ? 'initial' : 'var(--scratch-foreground-color)'}
   ></canvas>
+
+  {#if overlay}
+    <div class="overlay">
+      {@render overlay()}
+    </div>
+  {/if}
 
   <span class="color-probe" bind:this={colorProbe} aria-hidden="true"></span>
   <DragCursor x={cursorX} y={cursorY} size={getBrushSize()} visible={cursorVisible} />
@@ -248,8 +281,15 @@
     display: block;
     width: 100%;
     height: 100%;
-    touch-action: pan-y;
     cursor: crosshair;
+  }
+
+  .overlay {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    mix-blend-mode: difference;
+    pointer-events: none;
   }
 
   @media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
